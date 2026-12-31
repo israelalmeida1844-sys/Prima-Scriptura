@@ -9,7 +9,7 @@ const booksFromCollection = Array.from(new Set(entries.map(item => item.data.boo
     name: book,
     testament: chapters[0].data.testament,
     count: chapters.length,
-    total: book === '1 João' ? 5 : book === 'Daniel' ? 12 : book === 'Hebreus' ? 13 : chapters.length,
+    total: book === '1 João' ? 5 : book === 'Daniel' ? 12 : book === 'Hebreus' ? 13 : book === 'Atos' ? 28 : chapters.length,
     url: book === '1 João' ? '/comentarios/1-joao/' : book === 'Daniel' ? '/comentarios/daniel/' : book === 'Hebreus' ? '/comentarios/hebreus/' : '/comentarios/' + chapters[0].id + '/'
   };
 });
@@ -34,9 +34,9 @@ const books = [
               <a href={book.url} class="book-card">
                 <span class="book-testament">{book.testament}</span>
                 <h3>{book.name}</h3>
-                <p>{book.partial ? (book.name === 'Apocalipse' ? 'Apocalipse 1–8 disponíveis: 143 versículos com texto grego interlinear, morfologia, léxico e concordâncias. Edição acadêmica em revisão contínua.' : 'Edição de avaliação: Gênesis 1:1–8 com hebraico interlinear e concordâncias completas. Demais versículos em desenvolvimento.') : 'Comentários organizados por capítulo, com exposição bíblica e referências para aprofundamento.'}</p>
-                <span class="book-progress">{book.partial ? (book.name === 'Apocalipse' ? '8 capítulos disponíveis · 143 versículos · 22 capítulos no livro' : '8 versículos para avaliação · 50 capítulos no livro') : book.count + ' de ' + book.total + ' capítulos disponíveis'}</span>
-                <strong>{book.partial ? (book.name === 'Apocalipse' ? 'Estudar Apocalipse' : 'Avaliar Gênesis') : 'Ver capítulos'} <span aria-hidden="true">→</span></strong>
+                <p>{book.name === 'Atos' ? 'Comentário revisado de Atos 2:17 sobre a promessa do Espírito em Joel. Os demais versículos estão em revisão.' : book.partial ? (book.name === 'Apocalipse' ? 'Apocalipse 1–8 disponíveis: 143 versículos com texto grego interlinear, morfologia, léxico e concordâncias. Edição acadêmica em revisão contínua.' : 'Edição de avaliação: Gênesis 1:1–8 com hebraico interlinear e concordâncias completas. Demais versículos em desenvolvimento.') : 'Comentários organizados por capítulo, com exposição bíblica e referências para aprofundamento.'}</p>
+                <span class="book-progress">{book.name === 'Atos' ? '1 versículo publicado · 28 capítulos no livro' : book.partial ? (book.name === 'Apocalipse' ? '8 capítulos disponíveis · 143 versículos · 22 capítulos no livro' : '8 versículos para avaliação · 50 capítulos no livro') : book.count + ' de ' + book.total + ' capítulos disponíveis'}</span>
+                <strong>{book.name === 'Atos' ? 'Ler Atos 2:17' : book.partial ? (book.name === 'Apocalipse' ? 'Estudar Apocalipse' : 'Avaliar Gênesis') : 'Ver capítulos'} <span aria-hidden="true">→</span></strong>
               </a>
             ))}
           </div>
