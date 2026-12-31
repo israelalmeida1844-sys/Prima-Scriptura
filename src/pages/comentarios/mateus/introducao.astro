@@ -1,0 +1,18 @@
+---
+import Base from '../../../layouts/Base.astro';
+import {getEntry,render} from 'astro:content';
+const entry=await getEntry('estudos','mateus-introducao-geral');
+if(!entry)throw new Error('Introdução de Mateus não encontrada');
+const {Content}=await render(entry);
+---
+<Base title="Mateus — Introdução geral" description={entry.data.description}>
+  <section class="section" style="padding:60px 0 85px"><div class="wrap">
+    <article class="article">
+      <p><a href="/comentarios/mateus/">← Voltar ao Evangelho de Mateus</a></p>
+      <div class="eyebrow" style="margin-top:24px">PRIMA SCRIPTURA · ESTUDO INTRODUTÓRIO</div>
+      <h1>{entry.data.title}</h1>
+      <p>{entry.data.description}</p>
+      <div class="prose"><Content /></div>
+    </article>
+  </div></section>
+</Base>
