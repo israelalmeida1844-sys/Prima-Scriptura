@@ -1,0 +1,51 @@
+---
+import Base from '../../../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+const available = await getCollection('comentarios', ({data}) => !data.draft && data.book === 'Mateus');
+const titles = {
+  23:'A justiça que a aparência esconde',
+  24:'O templo e a vinda do Filho do Homem',
+  25:'A espera, a responsabilidade e o juízo',
+  26:'A mesa, o Getsêmani e o tribunal',
+  27:'A cruz, o sepultamento e a guarda',
+  28:'A ressurreição e a missão a todas as nações'
+};
+const chapters = Array.from({length:28},(_,i) => {
+ const number = i+1, entry = available.find(item => item.data.chapter === number);
+ return {number,entry,title:titles[number]||'',available:Boolean(entry)};
+});
+---
+<Base title="Mateus — Comentário bíblico | Prima Scriptura" description="Comentários históricos e exegéticos de Mateus por capítulo, com referências cruzadas.">
+<section class="section" style="padding-top:65px;padding-bottom:85px"><div class="wrap">
+  <p class="eyebrow">NOVO TESTAMENTO · COMENTÁRIOS EXEGÉTICOS</p>
+  <h1>Evangelho segundo Mateus</h1>
+  <p style="max-width:750px;line-height:1.8;color:#56667a;font-size:18px">O Messias prometido, o reino dos Céus e a missão a todas as nações. Selecione um capítulo para estudar a exposição contextual e as referências bíblicas.</p>
+  <p><strong>{available.length} de 28 capítulos disponíveis nesta edição do aplicativo.</strong> Os capítulos sem link continuam em preparação editorial para publicação.</p>
+  <div class="grid">
+   {chapters.map(({number,entry,title,available})=> available ? (
+    <a class="card" href={'/comentarios/'+entry.id+'/'}>
+      <small>CAPÍTULO {number} · DISPONÍVEL</small>
+      <h2>Mateus {number}</h2>
+      <p>{title || entry.data.description}</p>
+      <strong>Ler comentário →</strong>
+    </a>
+   ) : (
+    <div class="card pending">
+      <small>CAPÍTULO {number} · EM PREPARAÇÃO</small>
+      <h2>Mateus {number}</h2>
+      <p>Material editorial em revisão e integração.</p>
+    </div>
+   ))}
+  </div>
+  <p style="margin-top:30px"><a href="/comentarios/">← Voltar à biblioteca</a></p>
+</div></section>
+</Base>
+<style>
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(235px,1fr));gap:17px;margin-top:38px}
+.card{display:flex;flex-direction:column;min-height:220px;border:1px solid #e2d8c5;border-radius:12px;background:white;padding:24px;text-decoration:none;box-shadow:0 8px 22px #143b400a}
+.card h2{font:500 28px Georgia,serif;margin:20px 0 8px;color:#173c44}
+.card small{font:700 11px Inter,sans-serif;letter-spacing:.08em;color:#946d39}
+.card p{font:15px/1.7 Georgia,serif;color:#5e6974;flex:1}
+.card strong{font:700 13px Inter,sans-serif;color:#8a652f}
+.pending{opacity:.57}
+</style>
